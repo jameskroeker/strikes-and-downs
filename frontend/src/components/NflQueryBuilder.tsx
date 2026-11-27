@@ -309,7 +309,7 @@ export function NflQueryBuilder() {
                         <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Margin</th>
                         <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Spread</th>
                         <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Vs spread</th>
-                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Points</th>
+                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }} title="Both teams' points combined, to compare with the total line">Total points</th>
                         <th style={{ fontWeight: 500, padding: '2px 0 4px 0' }}>Total line</th>
                       </tr>
                     </thead>
