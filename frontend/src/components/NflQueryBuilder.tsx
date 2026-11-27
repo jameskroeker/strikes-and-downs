@@ -301,11 +301,31 @@ export function NflQueryBuilder() {
                   </div>
                 </div>
 
-                <div style={{ marginTop: '14px', fontSize: '12px', color: '#94a3b8', display: 'flex', gap: '18px', flexWrap: 'wrap' }}>
-                  <span>Avg margin: <b style={{ color: '#e2e8f0' }}>{result.avg_margin ?? '—'}</b></span>
-                  <span>Avg spread: <b style={{ color: '#e2e8f0' }}>{fmtSpread(result.avg_spread)}</b></span>
-                  <span>Avg vs spread: <b style={{ color: '#e2e8f0' }}>{fmtSpread(result.avg_cover_margin)}</b></span>
-                  <span>Avg points: <b style={{ color: '#e2e8f0' }}>{result.avg_total_points ?? '—'}</b> vs line <b style={{ color: '#e2e8f0' }}>{result.avg_total_line ?? '—'}</b></span>
+                <div style={{ marginTop: '14px', overflowX: 'auto' }}>
+                  <table style={{ fontSize: '12px', color: '#94a3b8', borderCollapse: 'collapse', minWidth: '420px' }}>
+                    <thead>
+                      <tr style={{ color: '#64748b', textAlign: 'right' }}>
+                        <th style={{ textAlign: 'left', fontWeight: 500, padding: '2px 14px 4px 0' }}></th>
+                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Margin</th>
+                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Spread</th>
+                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Vs spread</th>
+                        <th style={{ fontWeight: 500, padding: '2px 14px 4px 0' }}>Points</th>
+                        <th style={{ fontWeight: 500, padding: '2px 0 4px 0' }}>Total line</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {([['Average', 'avg'], ['Median', 'med']] as const).map(([label, p]) => (
+                        <tr key={p} style={{ textAlign: 'right', color: '#e2e8f0' }}>
+                          <td style={{ textAlign: 'left', color: '#64748b', padding: '2px 14px 2px 0' }}>{label}</td>
+                          <td style={{ padding: '2px 14px 2px 0' }}>{result[`${p}_margin`] ?? '—'}</td>
+                          <td style={{ padding: '2px 14px 2px 0' }}>{fmtSpread(result[`${p}_spread`])}</td>
+                          <td style={{ padding: '2px 14px 2px 0' }}>{fmtSpread(result[`${p}_cover_margin`])}</td>
+                          <td style={{ padding: '2px 14px 2px 0' }}>{result[`${p}_total_points`] ?? '—'}</td>
+                          <td style={{ padding: '2px 0' }}>{result[`${p}_total_line`] ?? '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
 
                 {result.sample_warning && (

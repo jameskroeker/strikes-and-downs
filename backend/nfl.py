@@ -206,6 +206,9 @@ def _summarize(df: pd.DataFrame) -> dict:
     def avg(s):
         return round(float(s.mean()), 2) if len(s.dropna()) else None
 
+    def med(s):
+        return round(float(s.median()), 2) if len(s.dropna()) else None
+
     return {
         "n": int(len(df)),
         "su": {"wins": won, "losses": lost, "ties": tied, "win_pct": _rate(won, lost)},
@@ -216,6 +219,11 @@ def _summarize(df: pd.DataFrame) -> dict:
         "avg_cover_margin": avg(lined["spread_margin"]),
         "avg_total_points": avg(df["team_score"] + df["opponent_score"]),
         "avg_total_line": avg(totaled["game_total"]),
+        "med_margin": med(df["point_margin"]),
+        "med_spread": med(lined["team_spread"]),
+        "med_cover_margin": med(lined["spread_margin"]),
+        "med_total_points": med(df["team_score"] + df["opponent_score"]),
+        "med_total_line": med(totaled["game_total"]),
     }
 
 
